@@ -1,2 +1,20 @@
-# Food_Recipe_App
-People today tend to have less time for themselves and the daily tasks necessary for their well-being. One of these tasks is cooking their own food, which being an essential task for survival, is of enormous importance for the health of the human being.  With this lack of time, people unfortunately have to resort to fast food and take-away restaurants.  Due to this, people cannot satisfy the nutrient requirement of the body with a balanced diet. We intend to build an android app which users can use to get information on various types of cuisines and recipes, while also providing nutritional information about them by which they can prepare tasty and healthy dishes in their homes.
+# Food Recipe App
+
+Java Android source for browsing Spoonacular recipes, searching by tag and opening ingredients, instructions and similar recipes.
+
+## Code tour
+
+- MainActivity.java handles search and category selection.
+- RequestManager.java calls Spoonacular through Retrofit and rejects unsuccessful or empty responses.
+- RecipeDetailsActivity.java coordinates the detail view. The adapters bind results to lists.
+
+## Integration
+
+These are source files, not a complete Android Studio build. Restore the matching Gradle project, layouts, manifest and resources before running. Use package com.example.reciepeapp. Provide the api_key resource locally and keep credentials outside Git. Use a backend for production secrets.
+
+## Manual checks
+
+1. Submit whitespace. No request or spinner should start.
+2. Search for pasta, then open a result and check the ingredients.
+3. Disable network access and search again. The loading dialog should close with a retry message.
+4. Restore connectivity and try a category filter.
