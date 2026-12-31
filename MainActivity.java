@@ -48,8 +48,9 @@ public class MainActivity extends AppCompatActivity {
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {
+                if (query == null || query.trim().isEmpty()) return true;
                 tags.clear();
-                tags.add(query);
+                tags.add(query.trim());
                 manager.getRandomRecipes(randomRecipeResponseListener, tags);
                 dialog.show();
                 return true;
@@ -90,7 +91,8 @@ public class MainActivity extends AppCompatActivity {
 
         @Override
         public void didError(String message) {
-            Toast.makeText(MainActivity.this, "message", Toast.LENGTH_SHORT).show();
+            dialog.dismiss();
+            Toast.makeText(MainActivity.this, "Could not load recipes. Please try again.", Toast.LENGTH_SHORT).show();
 
         }
     };
