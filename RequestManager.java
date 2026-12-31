@@ -38,7 +38,7 @@ public class RequestManager {
         call.enqueue(new Callback<RandomRecipeApiResponse>() {
             @Override
             public void onResponse(Call<RandomRecipeApiResponse> call, Response<RandomRecipeApiResponse> response) {
-                if (!response.isSuccessful()){
+                if (!response.isSuccessful() || response.body() == null){
                     listener.didError(response.message());
                     return;
 
@@ -61,7 +61,7 @@ public class RequestManager {
         call.enqueue(new Callback<RecipeDetailsResponse>() {
             @Override
             public void onResponse(Call<RecipeDetailsResponse> call, Response<RecipeDetailsResponse> response) {
-                if(!response.isSuccessful()){
+                if(!response.isSuccessful() || response.body() == null){
                     listener.didError(response.message());
                     return;
                 }
@@ -84,7 +84,7 @@ public class RequestManager {
         call.enqueue(new Callback<List<SimilarRecipeResponse>>() {
             @Override
             public void onResponse(Call<List<SimilarRecipeResponse>> call, Response<List<SimilarRecipeResponse>> response) {
-                if(!response.isSuccessful()){
+                if(!response.isSuccessful() || response.body() == null){
                     listener.didError(response.message());
                 }
                 listener.didFetch(response.body(), response.message());
@@ -105,7 +105,7 @@ public class RequestManager {
         call.enqueue(new Callback<List<InstructionsResponse>>() {
             @Override
             public void onResponse(Call<List<InstructionsResponse>> call, Response<List<InstructionsResponse>> response) {
-                if(!response.isSuccessful()) {
+                if(!response.isSuccessful() || response.body() == null) {
                     listener.didError(response.message());
                     return;
                 }
